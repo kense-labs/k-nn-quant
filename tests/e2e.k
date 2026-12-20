@@ -11,5 +11,11 @@ fn main() {
     let bad = nn_quant::quantize(empty[..]);
     assert(!bad.ok && bad.rc == 1);
     assert(nn_quant::quant_diagnostic(bad.rc) == "invalid tensor length (1..16)");
+
+    let nf = [exp(1000.0)];
+    let b2 = nn_quant::quantize(nf[..]);
+    assert(!b2.ok && b2.rc == 2);
+    assert(nn_quant::quant_diagnostic(0) == "ok");
+    assert(nn_quant::quant_diagnostic(2) == "non-finite input element");
     print("E2E OK");
 }
