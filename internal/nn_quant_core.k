@@ -1,4 +1,4 @@
-namespace core;
+namespace nn_quant_core;
 
 import std;
 

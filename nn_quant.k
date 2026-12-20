@@ -2,7 +2,7 @@ namespace nn_quant;
 
 import std;
 import math;
-import .internal.core;
+import .internal.nn_quant_core;
 
 struct QuantTensor {
     ok:      bool    = false,
@@ -34,7 +34,7 @@ fn quantize(x: const f64[:]) -> QuantTensor {
     var out = QuantTensor { ok: true, rc: 0, n: n, scale: scale, .. };
     var mx_e = 0.0;
     for i in 0..n {
-        let qi = core::round_clamp_i8(x[i] / scale);
+        let qi = nn_quant_core::round_clamp_i8(x[i] / scale);
         out.q[i] = qi;
         let deq = (qi * 1.0) * scale;
         let err = abs(deq - x[i]);
