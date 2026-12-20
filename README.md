@@ -1,6 +1,6 @@
 # k-nn-quant
 
-K1715 · 低位量化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1715 · 低位量化 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 对称 INT8 张量量化与反量化器，将浮点权重映射至 [-127, 127] 并验证最大量化误差不超过 scale/2。
 
@@ -11,7 +11,7 @@ K1715 · 低位量化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import nn_quant;`：
 
 ```sh
-k add kense-labs/k-nn-quant --version "^0.1.0"
+k add kense-labs/k-nn-quant --version "^0.1.1"
 k lock
 k audit
 ```
