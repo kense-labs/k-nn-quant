@@ -13,13 +13,13 @@ struct QuantTensor {
     q:       i64[16] = [0; 16],
 }
 
-fn quant_diagnostic(rc: i64) -> const u8[:] {
+inline fn quant_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid tensor length (1..16)"; }
     return "non-finite input element";
 }
 
-fn quantize(x: const f64[:]) -> QuantTensor {
+inline fn quantize(x: const f64[:]) -> QuantTensor {
     let n = x.len;
     if n < 1 || n > 16 {
         return QuantTensor { ok: false, rc: 1, .. };
